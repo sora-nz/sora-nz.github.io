@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sora Oya | Operations Data Analyst</title>
+    <meta name="description" content="Portfolio of Sora Oya, a Data Analyst based in Auckland, NZ. Specializing in operational efficiency using SQL, Python, and Power BI.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0f172a; /* Deep Navy - Trustworthy */
+            --accent: #3b82f6; /* Tech Blue */
+            --text: #334155;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #64748b;
+            margin-bottom: 20px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .visa-badge {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            border: 1px solid #86efac;
+        }
+
+        /* Skills Section */
+        .skills-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .skill-tag {
+            background: #e2e8f0;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Projects Section */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding-bottom: 80px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 1px solid #f1f5f9;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Placeholder for Project Image */
+        .card-img {
+            height: 180px;
+            background-color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            color: #475569;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tech-stack span {
+            font-size: 0.75rem;
+            background: #eff6ff;
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .project-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .project-link:hover {
+            color: var(--accent);
+        }
+
+        /* About / Strengths Section */
+        .about-section {
+            background-color: white;
+            padding: 80px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .strength-box {
+            margin-top: 20px;
+        }
+
+        .strength-item {
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        .strength-item h4 {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .btn-outline { margin-left: 0; margin-top: 10px; display: block; text-align: center; }
+            .btn { display: block; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Sora Oya</a>
+                <div class="nav-links">
+                    <a href="#projects">Projects</a>
+                    <a href="#about">About</a>
+                    <a href="mailto:soraoya19990518@gmail.com" class="btn" style="padding: 8px 16px; margin-left: 20px;">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="visa-badge">
+                <i class="fas fa-check-circle"></i> Visa Status: Open Work Rights until April 2027
+            </div>
+            <h1>Operations Data Analyst<br>based in Auckland</h1>
+            <p class="hero-subtitle">
+                Bridging the gap between operational reality and data insights. <br>
+                2+ years of experience managing fleet logistics with SQL, Python, and Power BI.
+            </p>
+            
+            <div class="skills-bar">
+                <span class="skill-tag"><i class="fas fa-database"></i> SQL (BigQuery)</span>
+                <span class="skill-tag"><i class="fab fa-python"></i> Python (Pandas)</span>
+                <span class="skill-tag"><i class="fas fa-chart-bar"></i> Power BI</span>
+                <span class="skill-tag"><i class="fas fa-map-marked-alt"></i> Geospatial Analysis</span>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <a href="#projects" class="btn">View My Projects</a>
+                <a href="#" class="btn btn-outline"><i class="fas fa-file-download"></i> Download CV</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="container">
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="projects-grid">
+            
+            <article class="project-card">
+                <div class="card-img">
+                    [Image: Power BI Dashboard Screenshot]
+                </div>
+                <div class="card-content">
+                    <h3>Fleet Optimization Dashboard</h3>
+                    <p>A geospatial analysis project identifying high-demand zones for e-scooter deployment. Uses heatmaps to optimize rebalancing schedules.</p>
+                    <div class="tech-stack">
+                        <span>Power BI</span>
+                        <span>Python</span>
+                        <span>GIS</span>
+                    </div>
+                    <a href="#" class="project-link">View Case Study &rarr;</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="card-img">
+                    [Image: SQL Query & Results]
+                </div>
+                <div class="card-content">
+                    <h3>Inventory Reconciliation Tool</h3>
+                    <p>Automated the reconciliation of physical vs. digital assets for a fleet of 2,500 units. Identified discrepancies to improve tracking accuracy.</p>
+                    <div class="tech-stack">
+                        <span>SQL</span>
+                        <span>Excel</span>
+                        <span>Automation</span>
+                    </div>
+                    <a href="#" class="project-link">View Code Sample &rarr;</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="card-img">
+                    [Image: Analysis Charts]
+                </div>
+                <div class="card-content">
+                    <h3>Cyclistic Bike-Share Analysis</h3>
+                    <p>Google Data Analytics Capstone project. Analyzed historical trip data to understand how casual riders and members use bikes differently.</p>
+                    <div class="tech-stack">
+                        <span>R / Python</span>
+                        <span>Data Viz</span>
+                        <span>Tableau</span>
+                    </div>
+                    <a href="#" class="project-link">View Full Report &rarr;</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container about-grid">
+            <div>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">About Me</h2>
+                <p style="margin-bottom: 15px;">
+                    I am a bilingual Data Analyst with a background in <strong>Finance & Information Systems</strong> from AUT[cite: 4]. My journey in New Zealand started 6 years ago, navigating a new culture and building a career from the ground up in operations.
+                </p>
+                <p>
+                    Having worked on the frontline of micro-mobility operations (Flamingo, Beam)[cite: 8], I understand that data is useless without context. I use my technical skills to solve real-world inefficiencies I've experienced first-hand.
+                </p>
+            </div>
+            <div class="strength-box">
+                <h3 style="margin-bottom: 15px; color: var(--primary);">My Key Strengths (Gallup)</h3>
+                
+                <div class="strength-item">
+                    <h4>1. Analytical (分析思考)</h4>
+                    <p style="font-size: 0.9rem;">I search for reasons and causes. I have the ability to think about all the factors that might affect a situation[cite: 38].</p>
+                </div>
+
+                <div class="strength-item">
+                    <h4>2. Deliberative (慎重さ)</h4>
+                    <p style="font-size: 0.9rem;">I take serious care in making decisions or choices. I anticipate obstacles[cite: 22], ensuring data integrity and thorough risk assessment.</p>
+                </div>
+
+                <div class="strength-item">
+                    <h4>3. Maximizer (最上志向)</h4>
+                    <p style="font-size: 0.9rem;">I focus on strengths as a way to stimulate personal and group excellence[cite: 26]. I aim to optimize operational workflows to their highest potential.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2>Let's work together.</h2>
+            <p style="margin-top: 10px; opacity: 0.8;">Available for immediate start in Auckland.</p>
+            
+            <div class="social-links">
+                <a href="https://linkedin.com/in/soraoya"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/soraoya"><i class="fab fa-github"></i></a> <a href="mailto:soraoya19990518@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+            <p style="margin-top: 40px; font-size: 0.8rem; opacity: 0.5;">&copy; 2025 Sora Oya. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
